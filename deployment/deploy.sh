@@ -17,7 +17,7 @@ main() {
     repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../" && pwd)"
     compose_dir="$repo_root/deployment/docker"
     env_file="$compose_dir/.env"
-    image_repo="${RADIO_IMAGE_REPO:-ghcr.io/haoxiangxia/radio-association}"
+    image_repo="${RADIO_IMAGE_REPO:-ghcr.io/ysu-radio-association/official-website}"
     lock_file="/run/lock/radio-association-deploy.lock"
 
     # 2. 权限检查

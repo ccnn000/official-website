@@ -83,7 +83,7 @@ cat <<EOF
   cd deployment/docker
   sudo sed -i 's/^RADIO_SHA=.*/RADIO_SHA=$SHA/' .env
   # 若使用直传的本地镜像名（未走 ghcr.io），打上对应 tag 或在 .env 配置 RADIO_IMAGE_REPO=radio-association：
-  sudo docker tag radio-association:$SHA ghcr.io/haoxiangxia/radio-association:$SHA 2>/dev/null || true
+  sudo docker tag radio-association:$SHA ghcr.io/ysu-radio-association/official-website:$SHA 2>/dev/null || true
   sudo docker compose up -d --no-build
   sleep 5 && curl --fail http://127.0.0.1:5000/healthz
 EOF

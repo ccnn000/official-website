@@ -141,7 +141,7 @@ install -o radio-association -g radio-association -m 600 \
 镜像构建交由 GitHub Actions 完成，开发机无需消耗算力与上传带宽：
 
 1. **自动构建与推送**：推送版本 tag（形如 `v*`，例如 `git tag v1.0.0 && git push origin v1.0.0`）时，`.github/workflows/docker-publish.yml` 自动触发构建，并将镜像推送到 GitHub Container Registry (GHCR)：
-   `ghcr.io/haoxiangxia/radio-association:<40位SHA>`（同时附带短 SHA 及版本 tag）。日常常规 push 到 `dev`/`main` 不会触发，避免消耗 Actions 配额与产生冗余镜像。
+   `ghcr.io/ysu-radio-association/official-website:<40位SHA>`（同时附带短 SHA 及版本 tag）。日常常规 push 到 `dev`/`main` 不会触发，避免消耗 Actions 配额与产生冗余镜像。
 2. **手动按 SHA 构建（无需打 tag）**：若不想创建 tag，直接在 GitHub 仓库页面进入 **Actions → Build and Publish Docker Image → Run workflow**，填入目标 40 位 commit SHA（默认留空即当前 HEAD）立即按需触发构建。
 3. **GHCR 权限设置（首次需注意）**：
    - **推荐（Package 设为 Public）**：首次推送成功后，在 GitHub 个人/组织主页的 Packages 列表找到 `radio-association`，进入 **Package settings** 将可见性设为 **Public**。因为镜像仅包含无密钥的后端代码和公开静态资源，生产敏感凭证（JWT_SECRET、密码等）均由宿主机 `/etc/radio-association/app.env` 挂载注入，公开镜像完全安全。公开后，服务器端 `docker pull` **完全免密免登录**。
@@ -155,7 +155,7 @@ install -o radio-association -g radio-association -m 600 \
 
 ```bash
 # 1. 在服务器拉取由 GitHub Actions 构建好的镜像（增量分层传输，极快）
-docker pull ghcr.io/haoxiangxia/radio-association:__SHA__
+docker pull ghcr.io/ysu-radio-association/official-website:__SHA__
 
 # 2. 准备 compose 运行环境
 cd /opt/radio-association/docker/src/deployment/docker
@@ -164,7 +164,7 @@ cd /opt/radio-association/docker/src/deployment/docker
   printf 'APP_UID=%s\n' "$(id -u radio-association)"
   printf 'APP_GID=%s\n' "$(id -g radio-association)"
 } > .env
-cat .env   # 三个值均非空（RADIO_IMAGE_REPO 可选，默认即为 ghcr.io/haoxiangxia/radio-association）
+cat .env   # 三个值均非空（RADIO_IMAGE_REPO 可选，默认即为 ghcr.io/ysu-radio-association/official-website）
 
 docker compose up -d --no-build   # 镜像缺失时报错退出；compose.yaml 带 build 段，不加此旗标会在服务器静默构建
 sleep 5
@@ -248,7 +248,7 @@ journalctl -u caddy -n 50 --no-pager               # 确认无 obtain 错误
 # 1. 开发机 / 触发构建：
 # 方式 A（打版本 Tag）：git tag v1.0.1 && git push origin v1.0.1
 # 方式 B（手动触发）：在 GitHub Actions 页面执行 docker-publish workflow（可填入或留空默认 HEAD）
-# 确认 GitHub Actions 构建完成（生成 ghcr.io/haoxiangxia/radio-association:<新SHA>）
+# 确认 GitHub Actions 构建完成（生成 ghcr.io/ysu-radio-association/official-website:<新SHA>）
 
 ```bash
 # 2. 服务器（推荐：单步自动执行，含自动备份、对齐与健康检查失败自动回滚）：
@@ -257,7 +257,7 @@ sudo bash deployment/deploy.sh <新SHA或Tag>
 
 # （备用：手动分步执行底层命令）：
 #   radioctl backup                                                         # 发布前备份
-#   docker pull ghcr.io/haoxiangxia/radio-association:<新SHA>                # 从 GHCR 拉取新镜像
+#   docker pull ghcr.io/ysu-radio-association/official-website:<新SHA>                # 从 GHCR 拉取新镜像
 #   cd /opt/radio-association/docker/src && git fetch origin && git checkout <新SHA>
 #   cd deployment/docker && sed -i 's/^RADIO_SHA=.*/RADIO_SHA=<新SHA>/' .env
 #   docker compose up -d --no-build
