@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>招新负责人登录 - 无线电爱好者协会</title>
+  <link rel="icon" href="/favicon.ico?v=773b9096">
+  <link rel="stylesheet" href="/html/header-glass.css?v=85ee7d54">
+  <link rel="stylesheet" href="/html/styles.css?v=c7e1bf50">
+  <link rel="stylesheet" href="/html/admin-login.css?v=e0c6836a">
+</head>
+<body class="site-page sub-page recruitment-officer-login-page">
+  <div id="nav-placeholder"></div>
+
+  <header class="subpage-hero subpage-hero--compact">
+    <div class="container subpage-hero__inner">
+      <h1>招新负责人登录</h1>
+      <p>招新负责人身份验证与入会申请管理入口。</p>
+    </div>
+  </header>
+
+  <main class="page-container page-container--compact subpage-content">
+    <div class="card form-card">
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="admin-username" class="form-label">用户名</label>
+          <input type="text" id="admin-username" name="username" class="form-input" placeholder="请输入用户名" required>
+        </div>
+
+        <div>
+          <label for="admin-password" class="form-label">密码</label>
+          <input type="password" id="admin-password" name="password" class="form-input" placeholder="请输入密码" required>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input type="checkbox" id="remember" name="remember" class="rounded">
+          <label for="remember" class="text-sm text-gray-600">在这台私人设备上保持登录 7 天</label>
+        </div>
+        <p class="text-sm text-gray-600">公共电脑请勿勾选，关闭浏览器后会自动退出。</p>
+
+        <div id="error-message" class="text-red-600 font-medium text-sm hidden"></div>
+
+        <button type="submit" class="btn-solid w-full" id="login-btn">登录</button>
+      </form>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <button class="scrollTopBtn" title="回到顶部">↑</button>
+
+  <div class="image-viewer">
+    <img src="" alt="查看图片">
+  </div>
+
+  <script src="/html/image-assets.js?v=70eebbda"></script>
+  <script src="/html/common.js?v=dae42594"></script>
+  <script src="/html/admin-login.js?v=59c25f94"></script>
+</body>
+</html>

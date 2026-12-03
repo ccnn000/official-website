@@ -1,0 +1,53 @@
+:root {
+  color-scheme: light;
+  font-family: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  color: #173a37;
+  background: #f8faf5;
+  --green: #075a46;
+  --line: #c9d3c6;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, ul { margin: 0; }
+body { min-height: 100vh; border-top: 5px solid var(--green); }
+.board-frame { width: min(92%, 108rem); margin: auto; padding-bottom: 3rem; }
+.masthead { display: flex; gap: .75rem; align-items: center; padding-block: clamp(.9rem, 2vw, 1.7rem); background: url('/html/scope-trace.svg') right center / 140px 56px no-repeat; font-size: clamp(.875rem, 1.25vw, 1.25rem); font-weight: 650; }
+.signal { width: 2em; height: 2em; border-radius: 50%; background: var(--green); display: inline-flex; align-items: center; justify-content: center; gap: 2px; }
+.signal i { width: 2px; height: 20%; background: #e3f6a4; }
+.signal i:nth-child(even) { height: 39%; }
+.signal i:nth-child(3) { height: 60%; }
+.board-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; padding-block: clamp(1.5rem, 3.1vw, 3.5rem) clamp(1.1rem, 2vw, 2.25rem); }
+h1 { font-size: clamp(2.4rem, 4.5vw, 5rem); letter-spacing: -.055em; line-height: 1.15; }
+#board-summary { color: #4c655b; font-size: clamp(.92rem, 1.4vw, 1.4rem); }
+#interview-board { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: clamp(.85rem, 1.5vw, 1.6rem); }
+.ticket, .board-message { border: 1px solid var(--line); border-radius: 1.15rem; overflow: hidden; background: #fffef9; }
+.ticket { container-type: inline-size; }
+.ticket.calling { background: #e4f4dc; border-color: #9dbcaa; }
+.ticket-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: clamp(.85rem, 1.6vw, 1.5rem); border-bottom: 1px dashed var(--line); }
+h2 { font-size: clamp(1.25rem, 2vw, 2.25rem); font-weight: 680; }
+.call-status { display: inline-flex; align-items: center; gap: .45em; font-size: clamp(.85rem, 1.2vw, 1.25rem); color: #52665d; }
+.call-status::before { content: ''; width: .57em; height: .57em; border: 2px solid currentColor; border-radius: 50%; }
+.calling .call-status { color: var(--green); }
+.calling .call-status::before { background: currentColor; }
+.readout { min-height: clamp(7rem, 15vh, 13rem); display: flex; gap: .45rem; align-items: baseline; justify-content: center; align-content: center; flex-wrap: wrap; padding: 1.25rem; font: 650 clamp(3.3rem, 14cqi, 9rem)/1.05 'Barlow', ui-sans-serif, sans-serif; font-variant-numeric: tabular-nums; color: #819186; }
+.readout strong { color: var(--green); overflow-wrap: anywhere; letter-spacing: -.045em; }
+.unit { font: 650 clamp(1rem, 4cqi, 2rem)/1.2 system-ui, sans-serif; color: var(--green); }
+.board-message { position: relative; isolation: isolate; display: grid; place-content: center; justify-items: center; gap: 1rem; min-height: clamp(15rem, 37vh, 32rem); padding: 1.5rem; text-align: center; background: radial-gradient(#dce3d4 1px, transparent 1px) center / 12px 12px, #fffef9; }
+.board-message[hidden] { display: none; }
+.board-message p { font-size: clamp(1.15rem, 1.8vw, 2rem); font-weight: 620; }
+.airwaves { width: 6rem; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--green) 0 5%, transparent 6% 23%, #8ebc9a 24% 26%, transparent 27% 44%, #afcdb0 45% 47%, transparent 48% 64%, #ccdcc6 65% 67%, transparent 68%); }
+@media (min-width: 760px) and (min-height: 480px) {
+  .board-frame { width: 92%; }
+  .masthead { padding-block: clamp(.65rem, 1.6vh, 1.25rem); }
+  .board-heading { padding-block: clamp(1rem, 2.8vh, 2.5rem); }
+  #interview-board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #interview-board:has(> :last-child:nth-child(-n+4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #interview-board:has(> :only-child) { grid-template-columns: 1fr; }
+  .ticket-heading { padding: clamp(.75rem, 1.7vh, 1.4rem) clamp(1rem, 2vw, 2rem); }
+  h2 { font-size: clamp(1.8rem, 3.4vw, 3.8rem); }
+  .call-status { color: #3d5147; font-size: clamp(1.05rem, 1.7vw, 2rem); font-weight: 650; }
+  .readout { min-height: 18vh; font-size: min(23cqi, 14vh); }
+  #interview-board:has(> :last-child:nth-child(-n+2)) .readout { min-height: 40vh; font-size: min(28cqi, 26vh); }
+  .unit { font-size: clamp(1.5rem, 3vw, 3.5rem); }
+}
+
+@media (max-width: 600px) { .masthead { background-image: none; } }

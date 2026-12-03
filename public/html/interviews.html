@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>面试工作台 - 燕山大学无线电爱好者协会</title>
+  <link rel="icon" href="/favicon.ico?v=773b9096">
+  <link rel="stylesheet" href="/html/header-glass.css?v=85ee7d54">
+  <link rel="stylesheet" href="/html/interview-workbench.css?v=6954e79e">
+  <script src="/html/interviews.js?v=a13e7132" defer></script>
+</head>
+<body>
+  <header class="masthead glass-masthead"><div class="frame mast-inner">
+    <span class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>燕山大学无线电爱好者协会</span>
+    <a class="back" href="/html/membership-applications.html"><span aria-hidden="true">←</span> 入会申请管理</a>
+  </div></header>
+  <main class="frame">
+    <header class="page-title">
+      <div><p id="interview-cycle"></p><h1>面试工作台</h1></div>
+      <a class="board-link" href="/html/interview-board.html" target="_blank" rel="noopener">打开候考屏 <span aria-hidden="true">↗</span></a>
+    </header>
+    <p class="notice" id="interview-sync" role="status"></p>
+    <p class="notice" id="interview-status" role="status"></p>
+    <div class="workspace">
+      <section class="console" aria-label="现场叫号">
+        <div class="display">
+          <div class="signal-art" aria-hidden="true"><i></i></div>
+          <div class="readout" id="call-summary"><span class="dial-label">当前叫号</span> <strong id="ticket-number">—</strong> <span class="unit">号</span></div>
+          <div id="called-name">正在读取队列…</div>
+        </div>
+        <div class="console-controls"><span id="next-ticket">下一位　—</span><button id="call-next" type="button" disabled><span aria-hidden="true">▶</span> 叫下一位</button></div>
+      </section>
+      <aside class="tools" aria-label="现场操作">
+        <section class="panel"><h2>面试组</h2>
+          <label for="interview-group">当前面试组</label>
+          <select id="interview-group" disabled><option value="">暂无面试组</option></select>
+          <form id="group-form" class="inline-form"><input id="group-number" aria-label="新组号" placeholder="新组号" type="number" min="1" max="99" required><button type="submit" disabled>添加面试组</button></form>
+        </section>
+        <section class="panel"><h2>签到发号</h2>
+          <form id="interview-search"><label for="interview-search-term">搜索入会申请</label><div class="inline-form"><input id="interview-search-term" type="search" placeholder="姓名或学号" maxlength="50" required><button type="submit" disabled>搜索</button></div></form>
+          <p id="interview-search-status" role="status"></p><ul id="interview-search-results"></ul>
+        </section>
+      </aside>
+      <section class="panel queue-panel"><div class="queue-heading"><h2>本组候场队列</h2><span id="queue-count"></span></div>
+        <p id="queue-empty">正在读取队列…</p><ul id="interview-queue"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

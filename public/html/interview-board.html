@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>面试候考屏 - 燕山大学无线电爱好者协会</title>
+  <link rel="icon" href="/favicon.ico?v=773b9096">
+  <link rel="stylesheet" href="/html/header-glass.css?v=85ee7d54">
+  <link rel="stylesheet" href="/html/interviews.css?v=6e79370b">
+  <script src="/html/interview-board.js?v=ce167e2d" defer></script>
+</head>
+<body>
+  <header class="glass-masthead">
+    <div class="board-frame masthead">
+      <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      燕山大学无线电爱好者协会
+    </div>
+  </header>
+  <main class="board-frame">
+    <div class="board-heading">
+      <h1>面试叫号</h1>
+      <p id="board-summary"></p>
+    </div>
+    <div class="board-message" id="board-message">
+      <div class="airwaves" aria-hidden="true"></div>
+      <p id="board-status" role="status">正在获取叫号…</p>
+    </div>
+    <ul id="interview-board" aria-label="各面试组当前叫号" aria-live="polite"></ul>
+  </main>
+</body>
+</html>

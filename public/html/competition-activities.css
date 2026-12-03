@@ -1,0 +1,86 @@
+.meet-wall {
+  --wall-gap: clamp(.7rem, 2vw, 1.6rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--wall-gap);
+}
+.meet-wall.measured { grid-auto-rows: 4px; row-gap: 0; }
+.meet-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #d5dfd6;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--journal-ink);
+  box-shadow: 0 3px 14px -10px #254f3144;
+  transition: border-color 180ms, box-shadow 180ms;
+}
+.meet-card:hover, .meet-card:focus-visible { border-color: #88aa90; color: var(--journal-ink); box-shadow: 0 5px 18px -10px #254f3155; }
+.meet-cover { width: 100%; height: auto; display: block; }
+.meet-caption { padding: .8rem 1.15rem 1rem; }
+.meet-caption h2 { margin: 0; font-size: clamp(1.05rem, 2vw, 1.5rem); font-weight: 700; letter-spacing: -.015em; line-height: 1.35; }
+.meet-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem .75rem; margin-top: .5rem; color: var(--journal-muted); font: .82rem/1.6 var(--font-mono); }
+body:has(.meet-dialog[open]) { overflow: hidden; }
+.meet-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  width: min(1100px, 92vw);
+  max-width: 96vw;
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform-origin: top left;
+  background: white;
+  color: var(--journal-ink);
+  box-shadow: 0 20px 70px #0c1f1b44;
+}
+.meet-dialog::backdrop { background-color: transparent; transition: background-color 360ms ease; }
+.meet-dialog.shown::backdrop { background-color: rgb(14 28 20 / 67%); }
+@starting-style { .meet-dialog.shown::backdrop { background-color: transparent; } }
+.meet-sheet { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(280px,1fr); }
+.meet-album { display: flex; flex-direction: column; align-self: start; min-width: 0; background: #eff2eb; }
+.photo-frame { padding: 16px 0; }
+.slide-window { overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
+.slide-window:active { cursor: grabbing; }
+.slide-track { display: flex; align-items: flex-start; transition: transform 450ms ease; }
+.slide-track.instant { transition: none; }
+.meet-slide { flex: 0 0 100%; min-width: 0; }
+/* Adjacent photos stay visible during a swipe. Only the selected slide sizes the frame. */
+.meet-slide[aria-hidden=true] { height: 0; }
+.meet-slide img { display: block; width: 100%; height: auto; pointer-events: none; }
+.slide-nav { display: flex; justify-content: center; align-items: center; gap: .4rem; position: relative; min-height: 48px; padding: .45rem 3.5rem; }
+.slide-prev, .slide-next, .meet-close { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; color: #264637; background: #fff; border: 1px solid #bdcfc0; border-radius: 50%; cursor: pointer; }
+.slide-nav button:disabled { opacity: .35; cursor: default; }
+.meet-close { position: absolute; top: 10px; right: 10px; z-index: 1; }
+.slide-dots { display: flex; justify-content: center; flex-wrap: wrap; }
+.slide-dots button { width: 22px; height: 32px; display: grid; place-items: center; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.slide-dots button::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #a4b7a6; }
+.slide-dots button[aria-current=true]::after { background: #226344; transform: scale(1.3); }
+.slide-count { position: absolute; right: .8rem; color: #385441; font: .76rem/1.5 var(--font-mono); }
+.meet-copy { align-self: center; padding: 3rem clamp(1.2rem,3vw,2.25rem) 2rem; }
+.meet-copy:only-child { grid-column: 1/-1; }
+.meet-copy .journal-title { font-size: clamp(1.55rem,2.5vw,2.15rem); }
+.meet-notes { display: grid; gap: .7rem; margin-top: 1.2rem; padding-top: .85rem; border-top: 1px solid var(--journal-rule); }
+.meet-notes dt { color: var(--journal-muted); font-size: .8rem; }
+.meet-notes dd { margin: .15rem 0 0; font-size: .9rem; }
+.meet-notes ul { margin: 0; padding-inline-start: 1.1rem; }
+@media (max-width: 700px) {
+  .meet-caption { padding: .6rem .7rem .75rem; }
+  .meet-meta { font-size: .72rem; }
+  .meet-dialog { width: min(94vw, 540px); }
+  .meet-sheet { display: block; }
+  .meet-album { position: relative; }
+  .photo-frame { padding: 12px 0; }
+  .slide-count { left: .75rem; right: auto; }
+  .meet-close { top: 8px; right: 10px; width: 34px; height: 34px; }
+  .meet-album > .meet-close { top: auto; bottom: 9px; }
+  .meet-copy { padding: 1.1rem 1.25rem 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meet-dialog::backdrop, .meet-card, .slide-track { transition: none; }
+}

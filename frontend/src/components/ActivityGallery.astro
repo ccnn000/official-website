@@ -1,0 +1,59 @@
+---
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import X from '@lucide/astro/icons/x';
+import { getResponsiveImageData } from '../data/responsive-images';
+
+const { activities, listId, detailLabel } = Astro.props;
+const events = [...activities].sort((a, b) => b.date.localeCompare(a.date, 'zh-CN', { numeric: true }));
+---
+<div id={listId} class="meet-wall">
+  {events.map((event, index) => {
+    const id = event.id || event.name;
+    const photos = event.images || [];
+    const coverPath = event.cover?.image || photos[0];
+    const album = coverPath ? [coverPath, ...photos.filter(path => path !== coverPath)] : [];
+    const cover = coverPath && getResponsiveImageData(coverPath, '(max-width: 1100px) 48vw, 520px');
+    return <article id={id} class="meet-entry">
+      <a class="meet-card" href={`#${encodeURIComponent(id)}`} aria-haspopup="dialog" aria-controls="meet-dialog">
+        {cover && <img class="meet-cover" {...cover} alt="" loading={index < 2 ? 'eager' : 'lazy'} />}
+        <div class="meet-caption">
+          <h2>{event.name}</h2>
+          <div class="meet-meta"><span>{event.date}</span>{album.length > 0 && <span>{album.length} 张照片</span>}</div>
+        </div>
+      </a>
+      <template>
+        <div class="meet-sheet">
+          {album.length > 0 && <section class="meet-album" aria-label={`${event.name}相册`}>
+            <div class="photo-frame"><div class="slide-window"><div class="slide-track">
+              {album.map((path, i) => <div class="meet-slide" aria-hidden={i !== 0 ? 'true' : 'false'}><img data-source={path} alt={path === event.cover?.image && event.cover.alt ? event.cover.alt : `${event.name}现场照片 ${i + 1}`} draggable="false" /></div>)}
+            </div></div></div>
+            <div class="slide-nav">
+              {album.length > 1 && <><button class="slide-prev" type="button" aria-label="上一张照片"><ChevronLeft size={18} /></button>
+              <div class="slide-dots" role="group" aria-label="选择照片">
+                {album.map((_, i) => <button type="button" data-slide={i} aria-label={`第 ${i + 1} 张照片`}></button>)}
+              </div>
+              <button class="slide-next" type="button" aria-label="下一张照片"><ChevronRight size={18} /></button></>}
+              <output class="slide-count" aria-live="polite">1 / {album.length}</output>
+            </div>
+          </section>}
+          <section class="meet-copy">
+            <span class="journal-date">{event.date}</span>
+            <h2 class="journal-title" id={`title-${id}`}>{event.name}</h2>
+            <p class="journal-summary">{event.cover?.summary || event.description}</p>
+            <dl class="meet-notes">
+              {event.notes.map(({ label, value }) => <div>
+                <dt>{label}</dt>
+                <dd>{Array.isArray(value) ? <ul>{value.map(text => <li>{text}</li>)}</ul> : value}</dd>
+              </div>)}
+            </dl>
+          </section>
+        </div>
+      </template>
+    </article>;
+  })}
+</div>
+<dialog id="meet-dialog" class="meet-dialog" aria-label={detailLabel}>
+  <button class="meet-close" type="button" aria-label={`关闭${detailLabel}`} autofocus><X size={20} /></button>
+  <div class="meet-content"></div>
+</dialog>

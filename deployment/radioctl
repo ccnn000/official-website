@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# radioctl：仅保留数据库备份入口（手动备份与 radio-association-backup.timer 使用）。
+# 发布/回滚/恢复/配置更新已迁移到 Docker 流程，见 docs/DOCKER_DEPLOYMENT.md 第 8 节。
+set -Eeuo pipefail
+umask 027
+
+STATE_ROOT="${RADIO_STATE_ROOT:-/var/lib/radio-association}"
+DATABASE_PATH="$STATE_ROOT/data/database.sqlite"
+BACKUP_STATUS_PATH="$STATE_ROOT/state/backup-status.json"
+BACKUP_ROOT="${RADIO_BACKUP_ROOT:-/var/backups/radio-association}"
+BACKUP_TOOL="${RADIO_BACKUP_TOOL:-/usr/local/lib/radio-association/sqlite_backup.py}"
+LOCK_FILE="${RADIO_LOCK_FILE:-/run/lock/radio-association.lock}"
+APP_USER="${RADIO_APP_USER:-radio-association}"
+
+log() {
+    printf '[radioctl] %s\n' "$*"
+}
+
+fail() {
+    printf '[radioctl] 错误：%s\n' "$*" >&2
+    exit 1
+}
+
+require_root() {
+    [[ "${EUID:-$(id -u)}" -eq 0 ]] || fail "该操作必须由 root 或 sudo 执行"
+}
+
+acquire_lock() {
+    mkdir -p "$(dirname "$LOCK_FILE")"
+    exec 9>"$LOCK_FILE"
+    flock -n 9 || fail "另一项备份操作正在执行"
+}
+
+backup_database() {
+    local reason="${1:-manual}"
+    local timestamp destination checksum oss_uri=""
+    if [[ ! -f "$DATABASE_PATH" ]]; then
+        log "数据库尚不存在，跳过备份"
+        return 0
+    fi
+
+    timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
+    destination="$BACKUP_ROOT/database-${timestamp}-${reason}.sqlite"
+    mkdir -p "$BACKUP_ROOT"
+    checksum="$(python3 "$BACKUP_TOOL" backup "$DATABASE_PATH" "$destination")"
+
+    if [[ -n "${OSS_BACKUP_URI:-}" ]]; then
+        command -v ossutil >/dev/null || fail "已配置 OSS_BACKUP_URI，但未找到 ossutil"
+        oss_uri="${OSS_BACKUP_URI%/}/$(basename "$destination")"
+        ossutil cp -f "$destination" "$oss_uri"
+        ossutil cp -f "${destination}.sha256" "${oss_uri}.sha256"
+        ossutil stat "$oss_uri" >/dev/null
+    fi
+
+    python3 "$BACKUP_TOOL" status \
+        "$BACKUP_STATUS_PATH" "$destination" "$checksum" --oss-uri "$oss_uri"
+    chown root:"$APP_USER" "$BACKUP_STATUS_PATH"
+    chmod 640 "$BACKUP_STATUS_PATH"
+    find "$BACKUP_ROOT" -maxdepth 1 -type f \
+        \( -name 'database-*.sqlite' -o -name 'database-*.sqlite.sha256' \) \
+        -mtime +14 -delete
+    log "备份完成：$destination"
+}
+
+usage() {
+    cat <<'EOF'
+用法：
+  radioctl backup
+
+发布、回滚、数据库恢复与业务文件更新见 docs/DOCKER_DEPLOYMENT.md 第 8 节。
+EOF
+}
+
+command="${1:-}"
+[[ -n "$command" ]] || {
+    usage
+    exit 2
+}
+shift
+
+case "$command" in
+    backup)
+        require_root
+        acquire_lock
+        [[ $# -eq 0 ]] || fail "用法：radioctl backup"
+        backup_database "scheduled"
+        ;;
+    *)
+        usage
+        exit 2
+        ;;
+esac

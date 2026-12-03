@@ -1,0 +1,13 @@
+---
+import ActivityDetailLayout from '../../layouts/ActivityDetailLayout.astro';
+import ActivityGallery from '../../components/ActivityGallery.astro';
+import { recreationalActivities } from '../../data/activities';
+
+const activities = recreationalActivities.map(event => ({ ...event, notes: [
+  { label: '参与人员', value: event.participants },
+  { label: '活动成果', value: event.achievements },
+] }));
+---
+<ActivityDetailLayout title="文娱活动" description="记录社团文化、团队建设与成员共同参与的校园活动。" pageClass="recreational-page">
+  <ActivityGallery activities={activities} listId="recreational-list" detailLabel="活动详情" />
+</ActivityDetailLayout>

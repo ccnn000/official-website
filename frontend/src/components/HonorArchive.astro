@@ -1,0 +1,106 @@
+---
+import ZoomIn from '@lucide/astro/icons/zoom-in';
+import { competitionTags, honorCertificates, honorFeatureCards, honorStats, leagueRanking } from '../data/honors';
+
+const awards = [...honorCertificates].sort((a, b) => b.meta.slice(0, 4).localeCompare(a.meta.slice(0, 4)));
+const years = [...new Set(awards.map(cert => cert.meta.slice(0, 4)))];
+const honorYears = [...new Set(honorFeatureCards.map(card => card.year))].sort().reverse();
+---
+<div class="honor-archive">
+  <section aria-labelledby="awards-heading">
+    <h2 id="awards-heading">代表性获奖记录</h2>
+    <div class="exhibit">
+      <div class="exhibit-display" aria-live="polite">
+        {awards.map((cert, index) => <figure id={`award-exhibit-${index}`} hidden={index !== 0}>
+          <button class="mount" type="button" data-image={cert.image} data-image-alt={cert.img.alt} aria-label={`放大查看${cert.img.alt}`}>
+            <img {...cert.img} sizes="(max-width: 1100px) 50vw, 560px" loading="lazy" decoding="async" />
+            <span class="zoom"><ZoomIn size={18} aria-hidden="true" /></span>
+          </button>
+          <figcaption><span>{cert.meta}</span><strong>{cert.title}</strong></figcaption>
+        </figure>)}
+      </div>
+      <fieldset class="award-index">
+        <legend class="sr-only">选择获奖记录</legend>
+        {years.map(year => <div class="award-year">
+          <h3>{year}</h3>
+          {awards.map((cert, index) => cert.meta.startsWith(year) && <label class="award-option">
+            <input class="sr-only" type="radio" name="selected-award" value={index} aria-controls={`award-exhibit-${index}`} checked={index === 0} />
+            <span>{cert.shortTitle}</span><strong>{cert.award}</strong>
+          </label>)}
+        </div>)}
+      </fieldset>
+    </div>
+  </section>
+
+  <section aria-labelledby="results-heading">
+    <div class="section-heading"><h2 id="results-heading">近三年竞赛成果</h2><span>2024–2026</span></div>
+    <dl class="result-strip">{honorStats.map(stat => <div><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>
+  </section>
+
+  <section aria-labelledby="association-honors-heading">
+    <h2 id="association-honors-heading">协会荣誉</h2>
+    {honorYears.map(year => <div class="honor-year">
+      <h3>{year}</h3>
+      <div>{honorFeatureCards.filter(card => card.year === year).map(card => <article>
+        <h4>{card.title} {card.badge && <strong> · {card.badge}</strong>}</h4>
+        <p>{card.desc}</p>
+        {card.badge && <details>
+          <summary>查看完整 TOP10 榜单</summary>
+          <table aria-label={card.title}>
+            <thead><tr><th scope="col">排名</th><th scope="col">学校</th><th scope="col">团支部名称</th></tr></thead>
+            <tbody>{leagueRanking.map(row => <tr class:list={[{ highlighted: row.highlight }]}><td>{row.rank}</td><td>{row.school}</td><td>{row.branch}</td></tr>)}</tbody>
+          </table>
+        </details>}
+      </article>)}</div>
+    </div>)}
+  </section>
+
+  <section aria-labelledby="competition-index-heading">
+    <h2 id="competition-index-heading">参与竞赛</h2>
+    <ul class="competition-index">{competitionTags.map(tag => <li>{tag}</li>)}</ul>
+  </section>
+</div>
+<script is:inline defer src="/html/honor-archive.js?v=33b0cc9c"></script>
+<style>
+  .honor-archive { display: none; }
+  @media (min-width: 801px) {
+    .honor-archive { --rule: #c7d3c8; --green: #1e6346; display: grid; gap: clamp(3rem, 5vw, 4.25rem); }
+  }
+  h2 { margin: 0 0 1.2rem; color: var(--site-ink); font-size: clamp(1.45rem, 2.3vw, 1.85rem); line-height: 1.3; letter-spacing: -.03em; }
+  .exhibit { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: clamp(1.75rem, 4vw, 3.6rem); }
+  figure { margin: 0; }
+  .mount { display: grid; place-items: center; width: 100%; aspect-ratio: 1.55; padding: clamp(1.6rem, 2.7vw, 2.2rem); position: relative; background: #e9ede4; border: 1px solid #d4ddd1; cursor: zoom-in; }
+  .mount::before { content: ''; position: absolute; inset: 10px; border: 1px solid #849882; mask: linear-gradient(90deg, black 10px, transparent 10px calc(100% - 10px), black 0) top / 100% 10px no-repeat, linear-gradient(90deg, black 10px, transparent 10px calc(100% - 10px), black 0) bottom / 100% 10px no-repeat; }
+  .mount img { position: absolute; width: calc(100% - 4rem); height: calc(100% - 3.5rem); object-fit: contain; filter: drop-shadow(0 3px 5px #263d2b24); }
+  .zoom { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--rule); border-radius: 50%; background: #fbfcf8; color: var(--green); }
+  figcaption { margin-top: .9rem; }
+  figcaption span, .section-heading span { color: var(--site-muted); font: .82rem/1.6 var(--font-mono); }
+  figcaption strong { display: block; margin-top: .25rem; font-size: 1.05rem; line-height: 1.55; }
+  .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  .award-index { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .award-year + .award-year { margin-top: 1rem; }
+  .award-year h3, .honor-year h3 { margin: 0; color: var(--green); font: 500 1.3rem/1.4 var(--font-mono); }
+  .award-year h3 { border-bottom: 1px solid var(--rule); padding-bottom: .45rem; }
+  .award-option { display: flex; align-items: center; justify-content: space-between; gap: .65rem; min-height: 46px; padding: .6rem .8rem; border-bottom: 1px solid #dee5db; cursor: pointer; line-height: 1.45; }
+  .award-option strong { flex: none; font-size: .85rem; }
+  .award-option:hover { background: #eff3eb; }
+  .award-option:has(:checked) { box-shadow: inset 3px 0 var(--green); color: var(--green); background: #e7eee3; font-weight: 650; }
+  .award-option:has(:focus-visible) { outline: 2px solid var(--green); outline-offset: -2px; }
+  .section-heading { display: flex; align-items: baseline; justify-content: space-between; }
+  .result-strip { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 1.45rem 0; border-block: 1px solid var(--rule); }
+  .result-strip div { display: flex; flex-direction: column-reverse; gap: .45rem; }
+  .result-strip div + div { border-left: 1px solid var(--rule); padding-left: 1.65rem; }
+  .result-strip dt { color: var(--site-muted); font-size: .9rem; }
+  .result-strip dd { margin: 0; color: var(--site-ink); font: 500 clamp(2rem, 3.4vw, 3rem)/1.1 var(--font-mono); }
+  .honor-year { display: grid; grid-template-columns: minmax(7rem, 17%) 1fr; border-top: 1px solid var(--rule); padding-block: 1.2rem; }
+  .honor-year article + article { margin-top: 1.25rem; }
+  .honor-year h4 { margin: 0; font-size: 1.1rem; }
+  .honor-year h4 strong, summary { color: var(--green); }
+  .honor-year p { margin: .25rem 0 0; color: var(--site-muted); font-size: .93rem; }
+  summary { margin-top: .7rem; cursor: pointer; font-weight: 600; width: fit-content; }
+  table { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: .9rem; }
+  td, th { padding: .55rem .65rem; border-bottom: 1px solid var(--rule); text-align: left; }
+  .highlighted { background: #e7eee3; color: var(--green); font-weight: 650; }
+  .competition-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; margin: 0; padding: 0; list-style: none; }
+  .competition-index li { padding: .65rem 0; border-top: 1px solid var(--rule); color: var(--site-muted); }
+</style>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>入会申请管理 - 无线电爱好者协会</title>
+  <link rel="icon" href="/favicon.ico?v=773b9096">
+  <link rel="stylesheet" href="/html/header-glass.css?v=85ee7d54">
+  <link rel="stylesheet" href="/html/styles.css?v=c7e1bf50">
+  <link rel="stylesheet" href="/html/membership-applications.css?v=92985e00">
+</head>
+<body class="site-page sub-page recruitment-officer-page membership-applications-page">
+  <div id="nav-placeholder"></div>
+
+  <header class="subpage-hero subpage-hero--compact">
+    <div class="container subpage-hero__inner">
+      <h1>入会申请管理</h1>
+      <p>查看、筛选与管理当前入会申请。</p>
+    </div>
+  </header>
+
+  <main class="page-container subpage-content">
+    <!-- 页面操作 -->
+    <div class="page-actions mb-6">
+      <a class="btn-solid btn-sm" href="/html/recruitment-operations.html">招新设置与录取结果</a>
+      <a class="btn-solid btn-sm" href="/html/interviews.html">面试工作台</a>
+      <button type="button" class="btn-solid btn-sm" id="logout-button">退出登录</button>
+    </div>
+
+    <!-- 搜索栏 -->
+    <div class="card card-section recruitment-officer-filter-card mb-6">
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="搜索姓名、学号、手机号、邮箱" aria-label="搜索入会申请">
+        <select id="college-filter" aria-label="按学院筛选">
+          <option value="">所有学院</option>
+        </select>
+        <select id="grade-filter" aria-label="按年级筛选">
+          <option value="">所有年级</option>
+        </select>
+        <button type="button" class="btn-solid btn-sm" id="refresh-button">刷新</button>
+      </div>
+    </div>
+
+    <!-- 统计图表 -->
+    <div class="card card-section chart-panel mb-6">
+      <div class="chart-panel__tabs" role="tablist" aria-label="统计图表切换">
+        <button type="button" class="chart-tab is-active" id="chart-tab-trend" role="tab" aria-selected="true" aria-controls="chart-trend" data-chart="trend">近七日申请</button>
+        <button type="button" class="chart-tab" id="chart-tab-college" role="tab" aria-selected="false" aria-controls="chart-college" data-chart="college" tabindex="-1">学院分布</button>
+      </div>
+      <div class="chart-panel__views">
+        <div class="chart-view is-active" id="chart-trend" role="tabpanel" aria-labelledby="chart-tab-trend">
+          <div class="chart-view__heading">
+            <span class="chart-view__title">近七日申请数量</span>
+            <span class="chart-view__meta" id="chart-trend-meta">统计中…</span>
+          </div>
+          <div class="chart-view__canvas" id="trend-chart"></div>
+        </div>
+        <div class="chart-view" id="chart-college" role="tabpanel" aria-labelledby="chart-tab-college">
+          <div class="chart-view__heading">
+            <span class="chart-view__title">学院分布</span>
+            <span class="chart-view__meta" id="chart-college-meta">共 0 个学院</span>
+          </div>
+          <div class="chart-view__canvas" id="college-chart"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 数据表格 + 操作记录 -->
+    <div class="card card-section table-panel mb-6">
+      <div class="table-panel__tabs" role="tablist" aria-label="数据表格切换">
+        <button type="button" class="table-tab is-active" id="table-tab-applications" role="tab" aria-selected="true" aria-controls="table-applications" data-table="applications">入会申请列表</button>
+        <button type="button" class="table-tab" id="table-tab-operations" role="tab" aria-selected="false" aria-controls="table-operations" data-table="operations" tabindex="-1">操作记录</button>
+      </div>
+      <div class="table-panel__views">
+        <div class="table-view is-active" id="table-applications" role="tabpanel" aria-labelledby="table-tab-applications">
+    <!-- 数据表格 -->
+    <div class="card card-section recruitment-officer-table-card">
+      <div class="recruitment-officer-table-header">
+        <span class="font-semibold text-sm text-gray-700">入会申请列表</span>
+        <span class="text-sm text-gray-400" id="total-count">共 0 条</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>姓名</th>
+              <th>学号</th>
+              <th>学院</th>
+              <th>年级</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="data-body">
+            <tr><td colspan="6" class="p-8 text-center text-gray-400">暂无数据</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination"></div>
+        </div>
+        <div class="table-view" id="table-operations" role="tabpanel" aria-labelledby="table-tab-operations">
+    <!-- 操作记录 -->
+    <div class="card card-section recruitment-officer-table-card mb-6">
+      <div class="recruitment-officer-table-header">
+        <span class="font-semibold text-sm text-gray-700">操作记录</span>
+        <span class="text-sm text-gray-400" id="operation-records-count">共 0 条</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="data-table" id="operation-records-table">
+          <thead>
+            <tr>
+              <th>操作类型</th>
+              <th>申请 ID</th>
+              <th>姓名</th>
+              <th>操作时间</th>
+            </tr>
+          </thead>
+          <tbody id="operation-records-body">
+            <tr><td colspan="4" class="p-8 text-center text-gray-400">暂无操作记录</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="operation-records-pagination"></div>
+      <p id="operation-records-feedback" class="admin-feedback" role="status"></p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 详情抽屉面板 -->
+  <div id="detail-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal modal--detail">
+      <div class="modal-header">
+        <div class="drawer-header-inner">
+          <div class="drawer-header-left">
+            <h3 id="detail-modal-title" class="font-semibold text-blue-600">申请人详细档案</h3>
+          </div>
+          <button class="icon-button" id="detail-close-button" type="button" aria-label="关闭详情">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="detail-content">
+        <!-- 详情内容由 JavaScript 动态生成 -->
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+
+  <button class="scrollTopBtn" title="回到顶部">↑</button>
+
+  <div class="image-viewer">
+    <img src="" alt="查看图片">
+  </div>
+
+  <script src="/html/image-assets.js?v=70eebbda"></script>
+  <script src="/html/common.js?v=dae42594"></script>
+  <script src="/html/vendor/echarts.min.js?v=e84270bd"></script>
+  <script src="/html/membership-applications.js?v=ce54fef8"></script>
+</html>

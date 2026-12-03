@@ -1,0 +1,59 @@
+---
+interface Props {
+  /** <title> 文本，如 "培训教学 - 无线电爱好者协会" */
+  title: string;
+  /** <body> 的 class，如 "site-page sub-page training-page" */
+  bodyClass: string;
+  /** 页头主标题 */
+  heroTitle: string;
+  /** 页头副标题 */
+  heroDesc?: string;
+  /** <main> 追加的 class，如 "training-content" */
+  mainClass?: string;
+  /** 使用紧凑页头（管理页） */
+  heroCompact?: boolean;
+  /** 导航模式：global 用 common.js 全局导航；custom 由页面通过 nav slot 提供 */
+  navMode?: 'global' | 'custom';
+}
+
+const { title, bodyClass, heroTitle, heroDesc, mainClass, heroCompact = false, navMode = 'global' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <link rel="icon" href="/favicon.ico?v=773b9096">
+  <link rel="stylesheet" href="/html/header-glass.css?v=85ee7d54">
+  <link rel="stylesheet" href="/html/styles.css?v=c7e1bf50">
+  <slot name="head" />
+</head>
+<body class={bodyClass}>
+  {navMode === 'custom' ? <slot name="nav" /> : <div id="nav-placeholder"></div>}
+
+  <header class:list={["subpage-hero", { "subpage-hero--compact": heroCompact }]}>
+    <div class="container subpage-hero__inner">
+      <h1>{heroTitle}</h1>
+      {heroDesc && <p>{heroDesc}</p>}
+    </div>
+  </header>
+
+  <main class:list={["page-container subpage-content", mainClass]}>
+    <slot />
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <button class="scrollTopBtn" title="回到顶部" aria-label="回到顶部">↑</button>
+
+  <div class="image-viewer">
+    <img src="" alt="查看图片">
+  </div>
+
+  <script is:inline src="/html/image-assets.js?v=70eebbda"></script>
+  <script is:inline src="/html/common.js?v=dae42594"></script>
+  <script is:inline src="/html/reveal.js?v=93e69e98"></script>
+  <slot name="scripts" />
+</body>
+</html>

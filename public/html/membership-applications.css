@@ -1,0 +1,799 @@
+
+.btn-sm {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.text-gray-700 {
+  color: #374151;
+}
+
+.stat-card--accent {
+  border-top: 3px solid var(--color-primary);
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.search-bar input,
+.search-bar select {
+  min-width: 140px;
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  background: white;
+  color: var(--color-text);
+}
+
+.search-bar input:focus,
+.search-bar select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(25, 120, 82, 0.1);
+}
+
+/* 分页 */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.pagination button {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: white;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease, opacity 200ms ease;
+}
+
+.pagination button:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination button.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.pagination-jumper {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pagination-jumper input {
+  width: 3.5rem;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.pagination-jumper input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+/* 管理页面复用样式（action-btn 已上移至 styles.css 共享） */
+.action-group {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.detail-label {
+  margin-bottom: 0.125rem;
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.detail-value {
+  margin-bottom: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 4px;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 0.875rem;
+}
+
+.recruitment-officer-filter-card {
+  padding: 1rem;
+}
+
+.recruitment-officer-table-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.recruitment-officer-table-card .pagination {
+  margin-top: 0;
+  padding: 1rem;
+  border-top: 1px solid #f3f4f6;
+}
+
+.recruitment-officer-table-header,
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.recruitment-officer-table-header {
+  background: #f9fafb;
+}
+
+/* 确保顶部导航页眉（含会徽Logo、主菜单、退出登录）始终位于抽屉上方可见 */
+.site-page .nav {
+  z-index: 1200;
+}
+.top-banner {
+  z-index: 1201;
+}
+
+/* ===== 申请人档案抽屉（全端右滑出面板，100vw 撑满宽度，起始于页眉下方） ===== */
+.membership-applications-page .modal-overlay {
+  position: fixed;
+  top: calc(var(--nav-height, 3.5rem) + 2.25rem);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  max-width: 100vw;
+  height: calc(100vh - var(--nav-height, 3.5rem) - 2.25rem);
+  height: calc(100dvh - var(--nav-height, 3.5rem) - 2.25rem);
+  padding: 0 !important;
+  margin: 0;
+  background: none !important;
+  pointer-events: none;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  z-index: 1100;
+  opacity: 1;
+  visibility: hidden;
+  transition: visibility 280ms ease;
+}
+
+.membership-applications-page .modal-overlay.open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.membership-applications-page .modal-overlay .modal--detail {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100%;
+  max-height: 100%;
+  border-radius: 0;
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  /* 高不透明度液态流光毛玻璃 */
+  background: linear-gradient(168deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 255, 251, 0.93) 55%, rgba(238, 255, 247, 0.95) 100%);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  box-shadow: none;
+  transform: translateX(100%);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  text-align: left;
+}
+
+.membership-applications-page .modal-overlay.open .modal--detail {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .membership-applications-page .modal-overlay .modal--detail {
+    transition: none;
+  }
+}
+
+.membership-applications-page .modal-header {
+  flex: 0 0 auto;
+  padding: 0.85rem 1.5rem;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(187, 214, 197, 0.65);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.membership-applications-page .drawer-header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.membership-applications-page .drawer-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+
+.membership-applications-page .modal-header h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #143b2c;
+  letter-spacing: -0.01em;
+}
+
+.membership-applications-page .modal-header .icon-button {
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background: rgba(241, 249, 245, 0.85);
+  border: 1px solid rgba(187, 214, 197, 0.7);
+  color: #466655;
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(20, 59, 44, 0.06);
+  transition: background-color 160ms, transform 160ms, color 160ms;
+}
+
+.membership-applications-page .modal-header .icon-button:hover {
+  background: rgba(226, 240, 234, 0.95);
+  color: #143b2c;
+}
+
+.membership-applications-page .modal-header .icon-button:active {
+  transform: scale(0.92);
+}
+
+.membership-applications-page .modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1.5rem 1.5rem 4rem;
+  text-align: left;
+}
+
+.membership-applications-page .drawer-dossier {
+  max-width: 860px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* 档案去油排版（单表面、发丝线、自然层级） */
+.drawer-dossier {
+  text-align: left;
+}
+
+.drawer-identity {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.25rem;
+}
+
+.drawer-applicant-name {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #143b2c;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.drawer-badge-grade {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(25, 120, 82, 0.08);
+  border: 1px solid rgba(25, 120, 82, 0.15);
+  color: #12583e;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.drawer-divider {
+  height: 1px;
+  background: rgba(187, 214, 197, 0.65);
+  margin: 1rem 0;
+}
+
+.drawer-spec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.drawer-spec-row {
+  display: flex;
+  align-items: baseline;
+  font-size: 0.9rem;
+}
+
+.drawer-spec-label {
+  width: 4.5rem;
+  flex: 0 0 4.5rem;
+  color: #466655;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.drawer-spec-val {
+  color: #1e293b;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.drawer-spec-val--mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  font-size: 0.88rem;
+}
+
+.drawer-link {
+  color: var(--color-primary, #197852);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 140ms ease;
+}
+
+.drawer-link:hover {
+  text-decoration: underline;
+}
+
+.drawer-section {
+  margin-top: 1.25rem;
+  text-align: left;
+}
+
+.drawer-section-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #466655;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+}
+
+.drawer-prose-body {
+  margin: 0;
+  font-size: 0.925rem;
+  line-height: 1.75;
+  color: #1e293b;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.drawer-meta-bar {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  text-align: center;
+  padding-top: 1.75rem;
+  padding-bottom: 0.5rem;
+}
+
+.icon-button {
+  display: inline-flex;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #6b7280;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.icon-button:hover {
+  color: var(--color-text);
+}
+
+.site-page .stat-card--accent {
+  border-top-color: var(--site-blue);
+}
+
+/* 管理页只做展示层统一 */
+.site-page.recruitment-officer-page .recruitment-officer-filter-card,
+.site-page.recruitment-officer-page .recruitment-officer-table-card {
+  border-color: rgba(148, 184, 168, 0.22);
+}
+
+.site-page.recruitment-officer-page .recruitment-officer-table-header {
+  background: #f1f5f9;
+}
+
+.site-page.recruitment-officer-page .action-btn:not(.nav-logout) {
+  min-height: 2rem;
+  border: 1px solid rgba(148, 184, 168, 0.22);
+  border-radius: 6px;
+}
+
+.admin-feedback {
+  min-height: 1.5rem;
+  margin-top: 0.75rem;
+  color: #466655;
+  font-size: 0.875rem;
+}
+
+.admin-feedback.is-error { color: #dc2626; }
+
+/* 页面上方操作区：右对齐横排 */
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 700px) {
+  .page-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .page-actions .btn-sm {
+    min-height: 2.75rem;
+  }
+}
+
+/* ===== 扁平化风格覆写（参考：纯白底、1px 细边、无阴影无渐变） ===== */
+
+.site-page.membership-applications-page .recruitment-officer-table-header span:first-child {
+  position: relative;
+  padding-left: 0.75rem;
+}
+
+.site-page.membership-applications-page .recruitment-officer-table-header span:first-child::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 1em;
+  background: var(--color-primary);
+  transform: translateY(-50%);
+}
+
+/* 卡片：纯白、1px 细边、小圆角、无阴影无渐变 */
+.site-page.membership-applications-page .card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: var(--site-glass);
+  backdrop-filter: blur(3px);
+  box-shadow: none;
+}
+
+/* 统计卡：去掉顶部 accent 条与阴影，与列表卡同一形态 */
+.site-page.membership-applications-page .stat-card,
+.site-page.membership-applications-page .stat-card--accent {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+/* 按钮：纯色实心，去掉渐变与投影 */
+.site-page.membership-applications-page .btn-solid {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: none;
+}
+
+.site-page.membership-applications-page .btn-solid:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  box-shadow: none;
+}
+
+/* 表头：白底 + 细分隔线，去掉灰底块感 */
+.site-page.membership-applications-page .recruitment-officer-table-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.site-page.membership-applications-page .data-table th {
+  background: #ffffff;
+  border-bottom-color: #e5e7eb;
+}
+
+/* 详情字段：白底细边，去掉灰底 */
+.site-page.membership-applications-page .detail-value {
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+/* 搜索框聚焦：保留蓝色描边，去掉光晕 */
+.site-page.membership-applications-page .search-bar input:focus,
+.site-page.membership-applications-page .search-bar select:focus {
+  border-color: var(--color-primary);
+  box-shadow: none;
+}
+
+/* ===== 扁平化覆写结束 ===== */
+/* ===== 数据表格面板 ===== */
+.table-panel {
+  padding: 0;
+}
+
+.table-panel__tabs {
+  display: none;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table-tab {
+  flex: 1;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.table-tab:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.table-tab.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.table-panel__views {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.table-view + .table-view {
+  margin-top: 1.5rem;
+  border-top: 1px solid #f3f4f6;
+  padding-top: 1.5rem;
+}
+
+.chart-panel {
+  padding: 0;
+}
+
+.chart-panel__tabs {
+  display: none;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.chart-tab {
+  flex: 1;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--color-text-light);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.chart-tab:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.chart-tab.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.chart-panel__views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.chart-view__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.chart-view__title {
+  position: relative;
+  padding-left: 0.75rem;
+  color: #374151;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.chart-view__title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 1em;
+  background: var(--color-primary);
+  transform: translateY(-50%);
+}
+
+.chart-view__meta {
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+.chart-view__canvas {
+  width: 100%;
+  height: 260px;
+}
+
+@media (max-width: 700px) {
+  .chart-panel__tabs {
+    display: flex;
+  }
+  .chart-panel__views {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  .chart-view {
+    display: none;
+  }
+  .chart-view.is-active {
+    display: block;
+  }
+  .chart-view__canvas {
+    height: 220px;
+  }
+  .chart-view__canvas#college-chart {
+    height: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-tab {
+    transition: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .membership-applications-page .search-bar :is(input, select) { font-size: 1rem; }
+  .search-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .search-bar input,
+  .search-bar .btn-sm {
+    grid-column: 1 / -1;
+  }
+  .search-bar select {
+    grid-column: span 1;
+  }
+  .search-bar .btn-sm,
+  .site-page.recruitment-officer-page.membership-applications-page .action-btn,
+  .membership-applications-page .pagination button {
+    min-height: 2.75rem;
+  }
+  .site-page.recruitment-officer-page.membership-applications-page .action-btn {
+    min-width: 2.75rem;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.8125rem;
+  }
+  .membership-applications-page .overflow-x-auto { overflow: visible; }
+  .membership-applications-page .data-table,
+  .membership-applications-page .data-table tbody,
+  .membership-applications-page .data-table tr,
+  .membership-applications-page .data-table td { display: block; width: 100%; }
+  .membership-applications-page .data-table { min-width: 0; }
+  .membership-applications-page .data-table thead { display: none; }
+  .membership-applications-page .data-table tr {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .membership-applications-page .data-table td {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .membership-applications-page .data-table td::before {
+    content: attr(data-label);
+    color: #466655;
+    font-size: 0.75rem;
+  }
+  .membership-applications-page .data-table td[data-label="操作"] {
+    position: absolute;
+    top: 0.85rem;
+    right: 1rem;
+    display: block;
+    margin: 0;
+    padding: 0;
+    width: auto;
+  }
+  .membership-applications-page .data-table td[data-label="操作"]::before { display: none; }
+  .membership-applications-page .data-table tr {
+    position: relative;
+  }
+  .membership-applications-page .data-table td:first-child {
+    padding-right: 8rem;
+  }
+  .table-panel__tabs {
+    display: flex;
+  }
+  .table-panel__views {
+    padding: 1rem;
+  }
+  .table-view + .table-view {
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 0;
+  }
+  .chart-panel__tabs {
+    display: flex;
+  }
+  .membership-applications-page #operation-records-table td {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+  .membership-applications-page #operation-records-table td[data-label="操作类型"] {
+    position: static;
+    display: grid;
+    padding-right: 0;
+  }
+  .membership-applications-page #operation-records-table td[data-label="操作类型"]::before {
+    display: block;
+  }
+  /* 移动端全屏内边距紧凑化 */
+  .membership-applications-page .modal-header {
+    padding: 0.85rem 1rem;
+  }
+  .membership-applications-page .modal-body {
+    padding: 1.25rem 1rem 3rem;
+  }
+}

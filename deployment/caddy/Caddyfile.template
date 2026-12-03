@@ -1,0 +1,67 @@
+# 生产 Caddy 配置模板。安装时用 sed 将 __DOMAIN__ 替换为实际域名：
+#   sed 's/__DOMAIN__/example.com/g' deployment/caddy/Caddyfile.template > /etc/caddy/Caddyfile
+# 对应关系：取代原 deployment/nginx/ 三个模板（反代、安全头、请求体上限、/ops/ 与隐藏文件 404、
+# 回环预生产入口）；HTTP→HTTPS 跳转与证书签发续期由 Caddy 自动完成，无需 certbot。
+__DOMAIN__ {
+	encode zstd gzip
+
+	log {
+		output file /var/log/caddy/radio-association.access.log
+		format console
+	}
+
+	request_body {
+		max_size 3MB
+	}
+
+	# 公网屏蔽内部运维端点
+	@ops path /ops/*
+	respond @ops 404
+
+	# 屏蔽隐藏文件（ACME 挑战路径由 Caddy 内部处理，不受影响；not 规则是双保险）
+	@hiddenDotfiles {
+		path /.* */.*
+		not path /.well-known/*
+	}
+	respond @hiddenDotfiles 404
+
+	# HTML 协商缓存：每次必须与服务端验证 ETag / Last-Modified，内容未改 304 极速响应，改动即时生效
+	@htmlFiles path / /html/*.html
+	header @htmlFiles Cache-Control "no-cache, must-revalidate"
+
+	# 静态资源浏览器缓存（图片/样式/脚本内容稳定，配合版本哈希参数生效）
+	@staticAssets path /image/* /html/*.css /html/*.js
+	header @staticAssets Cache-Control "public, max-age=86400"
+	# Astro 构建产物文件名带内容哈希，内容变化即新文件名，可 immutable 长缓存
+	@hashedAssets path /_astro/*
+	header @hashedAssets Cache-Control "public, max-age=31536000, immutable"
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), geolocation=(), microphone=()"
+		# W-01：仅 HTTPS 站点发 HSTS；确认所有子域均可 HTTPS 后再评估 includeSubDomains
+		Strict-Transport-Security "max-age=31536000"
+		# W-02：全站资源同源、无内联脚本/样式，无需 unsafe-inline；style 属性已移入 CSS
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
+		# W-05：抹掉上游 uvicorn 的 Server 与代理 Via 指纹（header 响应处理在代理写回后执行，可删上游头）
+		-Server
+		-Via
+	}
+
+	reverse_proxy 127.0.0.1:5000 {
+		transport http {
+			dial_timeout 5s
+		}
+	}
+}
+
+# 回环预生产入口（SSH 隧道访问：ssh -L 8080:127.0.0.1:8080 ...）
+:8080 {
+	bind 127.0.0.1
+	request_body {
+		max_size 3MB
+	}
+	reverse_proxy 127.0.0.1:5000
+}

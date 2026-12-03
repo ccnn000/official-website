@@ -1,0 +1,40 @@
+---
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import SubpageLayout from './SubpageLayout.astro';
+const { title, description, pageClass } = Astro.props;
+---
+<SubpageLayout title={`${title} - 无线电爱好者协会`} heroTitle={title} heroDesc={description} bodyClass={`site-page sub-page activity-detail ${pageClass}`} mainClass="journal-content">
+  <link slot="head" rel="stylesheet" href="/html/competition-activities.css?v=7ed34de3">
+  <nav class="journal-nav" aria-label="活动页面">
+    <a href="/html/activities.html"><ArrowLeft size={16} aria-hidden="true" />协会活动</a>
+    <div>
+      <a href="/html/competition-activities.html" aria-current={pageClass === 'competition-page' ? 'page' : undefined}>竞赛活动</a>
+      <a href="/html/recreational-activities.html" aria-current={pageClass === 'recreational-page' ? 'page' : undefined}>文娱活动</a>
+    </div>
+  </nav>
+  <slot />
+  <script is:inline defer src="/html/competition-activities.js?v=7bc541a8"></script>
+</SubpageLayout>
+
+<style is:global>
+  .activity-detail {
+    --journal-ink: #153e30;
+    --journal-muted: #496357;
+    --journal-rule: #bacbbf;
+  }
+  .activity-detail .page-container.journal-content { padding-top: .7rem; gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .journal-nav, .journal-nav div { display: flex; align-items: center; }
+  .journal-nav { justify-content: space-between; gap: .5rem; border-bottom: 1px solid var(--journal-rule); }
+  .journal-nav div { gap: clamp(.8rem, 2.5vw, 2rem); }
+  .journal-nav a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; color: var(--journal-muted); font-size: .86rem; }
+  .journal-nav a:hover, .journal-nav a[aria-current] { color: var(--journal-ink); }
+  .journal-nav a[aria-current] { box-shadow: inset 0 -2px #28674a; font-weight: 650; }
+  @media (min-width: 801px) {
+    .journal-nav a { min-height: 48px; font-size: 1.125rem; }
+    .journal-nav > a svg { width: 22px; height: 22px; }
+  }
+  .activity-detail article[id] { scroll-margin-top: calc(var(--nav-height) + 3.25rem); }
+  .journal-date { color: var(--journal-muted); font: .83rem/1.5 var(--font-mono); }
+  .journal-title { margin: .45rem 0 .9rem; color: var(--journal-ink); font-size: clamp(1.65rem, 3.2vw, 2.65rem); font-weight: 700; line-height: 1.18; letter-spacing: -.015em; text-wrap: balance; }
+  .journal-summary { color: #364f42; line-height: 1.85; }
+</style>

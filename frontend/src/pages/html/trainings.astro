@@ -1,0 +1,517 @@
+---
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+import { trainingTimeline, courseSchedule2026, courseScheduleSemester1, courseScheduleSemester2 } from '../../data/trainings';
+
+const chapters = [
+  { id: 'programming', title: '编程与开发工具', start: 1 },
+  { id: 'embedded', title: '嵌入式开发', start: 5 },
+  { id: 'circuits', title: '电路与 PCB', start: 8 },
+  { id: 'mechanical', title: '机械与结构设计', start: 11 },
+];
+const groups = chapters.map((chapter, index) => {
+  const end = (chapters[index + 1]?.start ?? courseSchedule2026.length + 1) - 1;
+  return { ...chapter, end, courses: courseSchedule2026.slice(chapter.start - 1, end) };
+});
+const number = value => String(value).padStart(2, '0');
+---
+<SubpageLayout
+  title="培训教学 - 无线电爱好者协会"
+  bodyClass="site-page sub-page training-page"
+  heroTitle="培训教学"
+  heroDesc="以工程实践为核心，构建从基础入门到项目协作的学习路径。"
+  mainClass="training-content"
+>
+  <style is:global>
+/* 培训教学页：极简纯净单层卡片排版，手机端优先流式条目设计 */
+.site-page.training-page {
+  --page-accent: #197852;
+  --page-accent-dark: #12583e;
+  --page-border: #e2e8f0;
+  --page-border-hairline: #f1f5f9;
+  --page-text-main: #143b2c;
+  --page-text-sub: #466655;
+  --page-text-muted: #466655;
+}
+
+.training-content {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 100%;
+}
+
+/* 单层卡片：无嵌套卡片 */
+.training-section {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--page-border);
+  border-radius: 10px;
+  background: var(--site-glass);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 1px 3px rgba(20, 59, 44, 0.04);
+}
+
+/* 卡片标题 */
+.training-section__heading {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--page-border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.training-section__heading .card-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--page-text-main);
+  position: relative;
+  padding-left: 0.75rem;
+  line-height: 1.35;
+}
+
+.training-section__heading .card-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3.5px;
+  height: 1.1em;
+  border-radius: 2px;
+  background: var(--page-accent);
+  transform: translateY(-50%);
+}
+
+/* 时间线：收紧边距，去多重发光光晕 */
+.timeline {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.35rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 1.5px;
+  background: #bbd6c5;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 1.35rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.5rem;
+  top: 0.35rem;
+  width: 7px;
+  height: 7px;
+  background: var(--page-accent);
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #bbd6c5;
+  box-sizing: content-box;
+}
+
+.timeline-date {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--page-accent);
+  margin-bottom: 0.15rem;
+}
+
+.timeline-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--page-text-main);
+  margin-bottom: 0.2rem;
+}
+
+.timeline-desc {
+  font-size: 0.85rem;
+  color: var(--page-text-muted);
+  line-height: 1.5;
+}
+
+/* 课程表：桌面端干净表格，移动端自适应流式排版 */
+.schedule-table-wrap {
+  width: 100%;
+}
+
+.schedule-table-wrap .data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.schedule-table-wrap thead th {
+  background: #f4faf4;
+  color: var(--page-text-sub);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--page-border);
+}
+
+.schedule-table-wrap thead th.col-session {
+  width: 5rem;
+}
+
+.schedule-table-wrap thead th.col-instructor {
+  width: 6.5rem;
+  text-align: right;
+}
+
+.schedule-table-wrap tbody td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--page-border-hairline);
+  font-size: 0.875rem;
+}
+
+.schedule-table-wrap tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.schedule-table-wrap tbody tr:hover td {
+  background: #f4faf4;
+}
+
+.col-session-text {
+  font-weight: 600;
+  color: var(--page-text-main);
+}
+
+.col-content-text {
+  color: var(--page-text-sub);
+  line-height: 1.45;
+}
+
+.col-instructor-text {
+  color: var(--page-text-muted);
+  text-align: right;
+}
+
+/* 往期培训：学期原生切换器（Segmented Tabs） */
+.archive-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  padding: 0.25rem;
+  background: #f1f5f9;
+  border-radius: 8px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.archive-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  min-height: 44px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--page-text-sub);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.archive-tab:hover {
+  color: var(--page-text-main);
+}
+
+.archive-tab.active {
+  background: #ffffff;
+  color: var(--page-accent);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 59, 44, 0.08);
+}
+
+.tab-badge {
+  font-size: 0.75rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: rgba(148, 184, 168, 0.18);
+  color: inherit;
+}
+
+.archive-panel[hidden] {
+  display: none !important;
+}
+
+/* 手机端专项排版优化 (<= 768px) */
+@media (max-width: 768px) {
+  .training-content {
+    gap: 1rem;
+  }
+
+  .training-section {
+    padding: 1.125rem 1rem;
+  }
+
+  .training-section__heading {
+    margin-bottom: 0.875rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .training-section__heading .card-title {
+    font-size: 1.05rem;
+  }
+
+  /* 时间线紧凑化 */
+  .timeline {
+    padding-left: 1.25rem;
+  }
+
+  .timeline-item {
+    padding-bottom: 1.15rem;
+  }
+
+  .timeline-item::before {
+    left: -1.25rem;
+  }
+
+  /* 课程列表：手机端将 Table 结构展平为清晰无挤压流式行 */
+  .schedule-table-wrap .data-table,
+  .schedule-table-wrap thead,
+  .schedule-table-wrap tbody,
+  .schedule-table-wrap tr,
+  .schedule-table-wrap th,
+  .schedule-table-wrap td {
+    display: block;
+  }
+
+  .schedule-table-wrap thead {
+    display: none;
+  }
+
+  .schedule-table-wrap tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.5rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--page-border-hairline);
+  }
+
+  .schedule-table-wrap tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .schedule-table-wrap .col-session {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .col-session-text {
+    display: inline-block;
+    padding: 0.125rem 0.45rem;
+    background: #e2f1e5;
+    color: var(--page-accent);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .schedule-table-wrap .col-content {
+    flex: 1 1 11rem;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .col-content-text {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--page-text-main);
+    line-height: 1.45;
+  }
+
+  .schedule-table-wrap .col-instructor {
+    flex: 0 0 100%;
+    padding: 0 0 0 2.75rem !important;
+    border: none !important;
+    text-align: left !important;
+  }
+
+  .col-instructor-text {
+    font-size: 0.8125rem;
+    color: var(--page-text-muted);
+  }
+
+  .col-instructor-text::before {
+    content: '主讲人：';
+    color: #94a3b8;
+  }
+
+  /* 切换标签占满宽度 */
+  .archive-tabs {
+    width: 100%;
+  }
+
+  .archive-tab {
+    flex: 1;
+    min-height: 44px;
+  }
+}
+
+.course-directory, .course-count, .course-number, .training-content .chapter-heading { display: none; }
+@media (max-width: 768px) {
+  .training-schedule tbody:not(:last-child) tr:last-child { border-bottom: 1px solid var(--page-border-hairline); }
+}
+@media (min-width: 801px) {
+  .training-page { --course-rule: #c4d1c5; --course-offset: 1.25rem; }
+  .training-page:has(#nav-placeholder > .top-banner) { --course-offset: 3.5rem; }
+  .site-page .page-container.training-content { max-width: 1100px; gap: 3.75rem; padding-top: 2.5rem; }
+  .training-page .card.training-section { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+  .training-section__heading { align-items: baseline; margin-bottom: 1.25rem; padding-bottom: .85rem; border-bottom: 1px solid var(--course-rule); }
+  .training-page .training-section__heading .card-title { padding: 0; font-size: clamp(1.4rem, 2.25vw, 1.8rem); letter-spacing: -.025em; }
+  .training-section__heading .card-title::before, .training-schedule .col-session-text { display: none; }
+  .training-schedule { order: -1; }
+  .course-count, .course-number, .course-directory small { display: inline; font: .85rem/1.5 var(--font-mono); color: var(--site-muted); }
+  .syllabus { display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 3fr); gap: clamp(2rem, 4vw, 3.75rem); align-items: start; }
+  .course-directory { display: block; position: sticky; top: var(--course-offset); }
+  .course-directory h3 { font-size: .9rem; margin: 0 0 .75rem; color: var(--site-muted); }
+  .course-directory a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 46px; padding: .45rem .7rem; border-left: 2px solid var(--course-rule); color: var(--site-muted); }
+  .course-directory a:hover { color: var(--page-accent-dark); background: #eff4ed; }
+  .course-directory a[aria-current] { border-color: var(--page-accent); color: var(--page-accent-dark); background: #e7efe5; font-weight: 650; }
+  .course-directory small { font-size: .75rem; white-space: nowrap; }
+  .training-page .schedule-table-wrap thead th { padding: 0 .75rem .65rem; background: transparent; border-bottom: 1px solid var(--course-rule); }
+  .training-page .schedule-table-wrap tbody td { padding: .67rem .75rem; border-bottom: 1px solid #dce4d9; font-size: 1rem; }
+  .training-page .training-schedule .chapter-heading { display: table-row; scroll-margin-top: var(--course-offset); }
+  .training-page .chapter-heading th { padding: .65rem .75rem; background: #eaf0e7; color: var(--page-accent-dark); font-size: 1rem; text-align: left; }
+  .training-schedule .col-content-text { color: var(--site-ink); }
+  .training-schedule td.col-instructor { text-align: right; }
+  .training-page .timeline { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0; }
+  .training-page .timeline::before { left: 0; right: 0; top: 5px; height: 1px; width: auto; background: var(--course-rule); }
+  .training-page .timeline-item { padding: 1.4rem 1.25rem 0 0; }
+  .training-page .timeline-item::before { left: 0; top: 0; }
+  .training-page .timeline-date { font: .82rem/1.6 var(--font-mono); }
+  .training-page .timeline-title { font-size: 1.08rem; margin-block: .4rem; }
+  .training-archive .archive-tabs { gap: 1.5rem; padding: 0; background: transparent; }
+  .training-archive .archive-tab { padding: .35rem 0; border-radius: 0; font-size: 1rem; }
+  .training-archive .archive-tab.active { background: transparent; box-shadow: inset 0 -2px var(--page-accent); }
+  .training-archive .tab-badge { padding: 0; background: transparent; font: .8rem var(--font-mono); }
+}
+  </style>
+
+  <!-- 培训时间线 -->
+  <section class="card training-section training-roadmap">
+    <div class="training-section__heading">
+      <h2 class="card-title">培训时间线</h2>
+    </div>
+    <div class="timeline" id="training-timeline">
+      {trainingTimeline.map((item) => (
+        <div class="timeline-item reveal">
+          <div class="timeline-date">{item.date}</div>
+          <div class="timeline-title">{item.title}</div>
+          <div class="timeline-desc">{item.desc}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 课程安排 -->
+  <section class="card training-section training-schedule">
+    <div class="training-section__heading">
+      <h2 class="card-title">2026–2027 学年课程安排</h2>
+      <span class="course-count">共 {courseSchedule2026.length} 节</span>
+    </div>
+    <div class="syllabus">
+      <nav class="course-directory" aria-label="课程目录">
+        <h3>课程目录</h3>
+        {groups.map((group, index) => <a href={`#${group.id}`} aria-current={index === 0 ? 'location' : undefined}>
+          <span>{group.title}</span><small>{number(group.start)}–{number(group.end)}</small>
+        </a>)}
+      </nav>
+      <div class="schedule-table-wrap">
+        <table class="data-table" id="course-schedule-2026" aria-label="本学年课程安排">
+          <thead><tr><th scope="col" class="col-session">节次</th><th scope="col">教学内容</th><th scope="col" class="col-instructor">主讲人</th></tr></thead>
+          {groups.map(group => <tbody>
+            <tr class="chapter-heading" id={group.id}><th scope="rowgroup" colspan="3">{group.title}</th></tr>
+            {group.courses.map((item, index) => <tr>
+              <td class="col-session"><span class="col-session-text">{item.session}</span><span class="course-number">{number(group.start + index)}</span></td>
+              <td class="col-content"><span class="col-content-text">{item.content}</span></td>
+              <td class="col-instructor"><span class="col-instructor-text">{item.instructor}</span></td>
+            </tr>)}
+          </tbody>)}
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 往期培训 -->
+  <section class="card training-section training-archive">
+    <div class="training-section__heading">
+      <h2 class="card-title">往期培训</h2>
+    </div>
+
+    <div class="archive-tabs" role="tablist" aria-label="往期学期切换">
+      <button type="button" class="archive-tab active" role="tab" aria-selected="true" id="tab-semester-1" aria-controls="semester-1">
+        第一学期
+        <span class="tab-badge">{courseScheduleSemester1.length}节</span>
+      </button>
+      <button type="button" class="archive-tab" role="tab" aria-selected="false" id="tab-semester-2" aria-controls="semester-2" tabindex="-1">
+        第二学期
+        <span class="tab-badge">{courseScheduleSemester2.length}节</span>
+      </button>
+    </div>
+
+    <!-- 第一学期面板 -->
+    <div class="archive-panel schedule-table-wrap" id="semester-1" role="tabpanel" aria-labelledby="tab-semester-1">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="col-session">节次</th>
+            <th class="col-content">课程内容</th>
+          </tr>
+        </thead>
+        <tbody id="course-schedule-1">
+          {courseScheduleSemester1.map((item) => (
+            <tr>
+              <td class="col-session"><span class="col-session-text">{item.session}</span></td>
+              <td class="col-content"><span class="col-content-text">{item.content}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 第二学期面板 -->
+    <div class="archive-panel schedule-table-wrap" id="semester-2" role="tabpanel" aria-labelledby="tab-semester-2" hidden>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="col-session">节次</th>
+            <th class="col-content">课程内容</th>
+          </tr>
+        </thead>
+        <tbody id="course-schedule-2">
+          {courseScheduleSemester2.map((item) => (
+            <tr>
+              <td class="col-session"><span class="col-session-text">{item.session}</span></td>
+              <td class="col-content"><span class="col-content-text">{item.content}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <script slot="scripts" is:inline defer src="/html/trainings.js?v=1a2cb76a"></script>
+</SubpageLayout>

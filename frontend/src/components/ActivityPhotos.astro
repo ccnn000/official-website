@@ -1,0 +1,24 @@
+---
+import { getResponsiveImageData } from '../data/responsive-images';
+const { event, first = false } = Astro.props;
+const photos = event.images || [];
+const sizes = '(max-width: 740px) 48vw, (max-width: 1100px) 26vw, 285px';
+---
+{photos.length > 0 && <div class="record-photos" role="group" aria-label={`${event.name}现场照片`}>
+  {photos.map((image, index) => {
+    const photo = getResponsiveImageData(image, sizes);
+    const alt = image === event.cover?.image && event.cover.alt ? event.cover.alt : `${event.name}现场照片 ${index + 1}`;
+    return <button type="button" class="record-photo" data-image={image} data-image-alt={alt} aria-label={`放大查看：${alt}`}>
+      <img src={photo.src} srcset={photo.srcset} sizes={photo.sizes} width={photo.width} height={photo.height} alt={alt} loading={first ? 'eager' : 'lazy'} decoding="async">
+    </button>;
+  })}
+</div>}
+<style>
+  .record-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .record-photo { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; border: 0; background: #e0e6df; cursor: zoom-in; }
+  .record-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .record-photo:focus-visible { position: relative; z-index: 1; outline-offset: 1px; }
+  @media (min-width: 741px) {
+    :global(.competition-page) .record-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

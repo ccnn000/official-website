@@ -1,0 +1,403 @@
+.about-association-page { --home-electric-blue: #197852; --home-cyan: #197852; --home-panel-light: #e2f1e5; --home-surface-blue: #e2f1e5; --home-line-blue: rgba(25, 120, 82, 0.2); min-height: 100svh; }
+
+.site-page.about-association-page { --page-accent: #197852; --page-accent-soft: rgba(14, 201, 117, 0.09); }
+
+.site-page.about-association-page .department-card { position: relative; overflow: hidden; border: 1px solid rgba(25, 120, 82, 0.14); }
+
+.about-association-page .page-container.subpage-content { padding: 2.25rem 0px clamp(2.5rem, 7vw, 5rem); }
+
+.about-association-page .about-section.card {
+  width: min(1180px, 100% - 3rem);
+  margin: 0px auto;
+  padding: 2rem 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+.about-association-page .about-section + .about-section {
+  border-top: 1px solid rgba(148, 184, 168, 0.22) !important;
+  margin-top: 2.25rem !important;
+  padding-top: 2.75rem !important;
+}
+.about-association-page .section-header { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+
+.about-association-page .card-title { margin: 0px; color: rgb(20, 59, 44); font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.2; }
+
+.about-association-page .section-desc { margin: 0.45rem 0px 0px; color: rgb(70, 102, 85); font-size: clamp(0.9rem, 1.5vw, 1rem); line-height: 1.7; }
+
+.about-association-page .more-link { flex: 0 0 auto; color: rgb(25, 120, 82); font-size: 0.9rem; font-weight: 650; text-decoration: none; }
+
+.about-association-page .more-link::after { content: none; }
+
+.about-association-page .more-link:hover, .about-association-page .more-link:focus-visible { color: rgb(18, 88, 62); text-decoration: none; }
+
+.about-association-page .department-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: clamp(1.8rem, 4.5vw, 2.75rem) 0 1.25rem;
+  color: #12583e;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.about-association-page .department-group-title:first-of-type {
+  margin-top: 0.5rem;
+}
+
+.about-association-page .department-group-title::before,
+.about-association-page .department-group-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(148, 184, 168, 0.32));
+}
+
+.about-association-page .department-group-title::after {
+  background: linear-gradient(90deg, rgba(148, 184, 168, 0.32), transparent);
+}
+
+.about-association-page .department-grid { display: grid; grid-template-columns: 1fr; gap: clamp(1rem, 2.5vw, 1.5rem); }
+
+.about-association-page .department-card {
+  display: grid;
+  grid-template-columns: minmax(18.5rem, 35%) minmax(0px, 1fr);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 20px;
+  background: var(--site-glass);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  box-shadow:
+    0 20px 48px -12px rgba(24, 110, 71, 0.08),
+    0 2px 6px rgba(24, 110, 71, 0.03),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.95);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+}
+.about-association-page .department-card:hover {
+  box-shadow:
+    0 28px 56px -12px rgba(24, 110, 71, 0.12),
+    0 4px 12px rgba(24, 110, 71, 0.04),
+    inset 0 1px 1.5px rgba(255, 255, 255, 1);
+  border-color: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+}
+
+.about-association-page .department-card__media {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0px;
+  background: transparent;
+  border-right: 1px solid rgba(255, 255, 255, 0.45);
+}
+.about-association-page .department-card__gallery {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: rgba(20, 59, 44, 0.04);
+  border-radius: 19px 0 0 0;
+}
+.about-association-page .department-card__preview { display: block; width: 100%; height: 100%; padding: 0px; border: 0px; background: transparent; cursor: zoom-in; }
+.about-association-page .department-card__photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.about-association-page .department-card__media-control, .about-association-page .department-card__media-count { position: absolute; z-index: 1; }
+.about-association-page .department-card__media-control { top: 50%; width: 2.25rem; height: 2.25rem; padding: 0px 0px 0.1rem; border: 1px solid rgba(255, 255, 255, 0.75); border-radius: 50%; background: rgba(20, 59, 44, 0.58); color: rgb(255, 255, 255); font-size: 1.55rem; line-height: 1; opacity: 0; transform: translateY(-50%); cursor: pointer; transition: opacity 160ms, background-color 160ms; }
+.about-association-page .department-card__media-control--previous { left: 0.7rem; }
+.about-association-page .department-card__media-control--next { right: 0.7rem; }
+.about-association-page .department-card__media:hover .department-card__media-control, .about-association-page .department-card__media-control:focus-visible { opacity: 1; }
+.about-association-page .department-card__media-count { top: 0.7rem; right: 0.7rem; padding: 0.25rem 0.5rem; border-radius: 999px; background: rgba(20, 59, 44, 0.62); color: rgb(255, 255, 255); font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+
+.about-association-page .department-card__identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1rem 1.25rem 0.65rem;
+}
+.about-association-page .department-card__name {
+  margin: 0px;
+  color: #143b2c;
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+.about-association-page .department-card__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+/* 部门指标带：对齐首页同款细灰线分割与绝对几何垂直居中 */
+.about-association-page .department-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0px, 1fr));
+  gap: 0;
+  padding: 0;
+  margin-top: auto;
+  background: transparent;
+  border-top: 1px solid rgba(148, 184, 168, 0.22);
+}
+.about-association-page .department-card__metrics > div {
+  min-width: 0px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0.75rem 0.25rem;
+  text-align: center;
+}
+.about-association-page .department-card__metrics > div + div {
+  border-left: 1px solid rgba(148, 184, 168, 0.22);
+}
+.about-association-page .department-card__metrics strong {
+  display: block;
+  color: #12583e;
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.about-association-page .department-card__metrics span {
+  display: block;
+  margin-top: 0.25rem;
+  color: #466655;
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.about-association-page .department-card__content {
+  min-width: 0px;
+  padding: clamp(1.4rem, 2.5vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.about-association-page .department-card__desc {
+  margin: 0px 0px 1rem;
+  color: #466655;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+}
+.about-association-page .department-card__toggle { display: none; }
+.about-association-page .department-card__detail {
+  display: block;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(148, 184, 168, 0.18);
+}
+.about-association-page .department-card__lists {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0px, 1fr));
+  gap: 1.25rem;
+}
+.about-association-page .department-card__list h4 {
+  margin: 0px 0px 0.6rem;
+  color: #12583e;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.about-association-page .department-card__list ul { margin: 0px; padding: 0px; list-style: none; }
+.about-association-page .department-card__list li {
+  position: relative;
+  padding-left: 0.85rem;
+  color: #466655;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.about-association-page .department-card__list li + li { margin-top: 0.35rem; }
+.about-association-page .department-card__list li::before {
+  content: "";
+  position: absolute;
+  top: 0.52rem;
+  left: 0px;
+  width: 0.28rem;
+  height: 0.28rem;
+  border-radius: 50%;
+  background: #197852;
+  box-shadow: 0 0 6px rgba(25, 120, 82, 0.4);
+}
+
+.about-association-page .news-list, .about-association-page .honor-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0px, 1fr));
+  gap: 1.25rem;
+}
+.about-association-page .news-card, .about-association-page .honor-card {
+  display: block;
+  min-width: 0px;
+  padding: 1.35rem 1.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  background: var(--site-glass);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  box-shadow: 0 10px 28px rgba(20, 59, 44, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.about-association-page .news-card:hover, .about-association-page .honor-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(25, 120, 82, 0.09);
+  border-color: rgba(96, 154, 119, 0.5);
+}
+.about-association-page .news-card h3, .about-association-page .honor-card h3 {
+  margin: 0px 0px 0.55rem;
+  color: #143b2c;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.about-association-page .news-card p, .about-association-page .honor-card p {
+  margin: 0px;
+  color: #466655;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.about-association-page .news-card__meta {
+  margin-bottom: 0.55rem;
+  color: #466655;
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+.about-association-page .honor-card__year {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(25, 120, 82, 0.1);
+  color: #12583e;
+  font-size: 0.74rem;
+  font-weight: 650;
+  border: 1px solid rgba(25, 120, 82, 0.15);
+}
+
+@media (max-width: 959px) {
+  /* 彻底去容器化三大外层大白盒，改用极淡细灰线自然切分 */
+  .about-association-page .about-section.card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 1.25rem 0 1.75rem !important;
+    width: 100% !important;
+  }
+  .about-association-page .about-section + .about-section {
+    border-top: 1px solid rgba(148, 184, 168, 0.22) !important;
+    margin-top: 1.5rem !important;
+  }
+
+  /* 部门卡片升级为液态微光毛玻璃卡片 */
+  .about-association-page .department-card {
+    grid-template-columns: minmax(0px, 1fr);
+    background: var(--site-glass);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(20, 59, 44, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    overflow: hidden;
+  }
+
+  /* 相册相片无缝贴边（零呼吸距离） */
+  .about-association-page .department-card__media {
+    background: transparent;
+    border-radius: 18px 18px 0 0;
+    overflow: hidden;
+  }
+  .about-association-page .department-card__gallery {
+    aspect-ratio: 16 / 9;
+    background: rgba(20, 59, 44, 0.04);
+  }
+
+  .about-association-page .department-card__media-control { width: 2.75rem; height: 2.75rem; opacity: 1; }
+
+  .about-association-page .department-grid { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+
+  /* 部门指标带：对齐首页同款细灰线分割与绝对几何垂直居中 */
+  .about-association-page .department-card__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0px, 1fr));
+    gap: 0;
+    padding: 0;
+    background: transparent;
+    border-top: 1px solid rgba(148, 184, 168, 0.22);
+    border-bottom: 1px solid rgba(148, 184, 168, 0.22);
+  }
+  .about-association-page .department-card__metrics > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0.65rem 0.25rem;
+    text-align: center;
+  }
+  .about-association-page .department-card__metrics > div + div {
+    border-left: 1px solid rgba(148, 184, 168, 0.22);
+  }
+  .about-association-page .department-card__metrics strong {
+    display: block;
+    color: #12583e;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .about-association-page .department-card__metrics span {
+    display: block;
+    margin-top: 0.2rem;
+    color: #466655;
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .about-association-page .department-card__content { padding: 1.25rem; }
+
+  .about-association-page .department-card__detail { display: none; }
+
+  .about-association-page .department-card__toggle { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.35rem; margin-top: 0.55rem; padding: 0.55rem 0.35rem; border: 0px; background: transparent; color: rgb(25, 120, 82); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 0.86rem; font-weight: 650; cursor: pointer; }
+
+  .about-association-page .department-card.is-expanded .department-card__detail { display: block; }
+
+  .about-association-page .department-card.is-expanded .department-card__toggle-icon { transform: rotate(180deg); }
+
+  .about-association-page .department-card__toggle-icon { transition: transform 180ms; }
+
+  /* 动态与荣誉卡片微光轻量化 */
+  .about-association-page .news-card,
+  .about-association-page .honor-card {
+    background: var(--site-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(20, 59, 44, 0.04);
+  }
+}
+
+@media (max-width: 700px) {
+  .about-association-page .department-grid, .about-association-page .news-list, .about-association-page .honor-list { grid-template-columns: minmax(0px, 1fr); }
+}
+@media (max-width: 440px) {
+  .about-association-page .department-card__lists { grid-template-columns: minmax(0px, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-association-page .department-card__media-control, .about-association-page .department-card__toggle-icon { transition: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-association-page .subpage-content { animation: 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running detail-page-enter; }
+}
+
+@keyframes detail-page-enter {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}

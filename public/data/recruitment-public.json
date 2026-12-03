@@ -1,0 +1,10 @@
+{
+  "recruitmentSiteUrl": "",
+  "applicationEnabled": true,
+  "admissionQueryEnabled": true,
+  "bannerEnabled": false,
+  "applicationPath": "/html/membership-application.html",
+  "admissionPath": "/html/admission.html",
+  "applicationClosedPath": "/html/recruitment-closed.html",
+  "admissionClosedPath": "/html/admission-closed.html"
+}

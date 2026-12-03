@@ -1,0 +1,13 @@
+---
+import ActivityDetailLayout from '../../layouts/ActivityDetailLayout.astro';
+import ActivityGallery from '../../components/ActivityGallery.astro';
+import { competitions } from '../../data/activities';
+
+const activities = competitions.map(event => ({ ...event, notes: [
+  { label: '竞赛方向', value: event.tracks.join(' · ') },
+  { label: '活动亮点', value: event.highlights },
+] }));
+---
+<ActivityDetailLayout title="竞赛活动" description="记录协会参与的工程竞赛、创新项目与团队实践成果。" pageClass="competition-page">
+  <ActivityGallery activities={activities} listId="competitions-list" detailLabel="赛事详情" />
+</ActivityDetailLayout>

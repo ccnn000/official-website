@@ -1,0 +1,50 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import SubpageLayout from '../../layouts/SubpageLayout.astro';
+import { competitions, recreationalActivities, getLatestActivity } from '../../data/activities';
+import { getResponsiveImageData } from '../../data/responsive-images';
+
+const featured = getLatestActivity(competitions, recreationalActivities);
+const coverPath = featured?.cover?.image || featured?.images?.[0];
+const cover = coverPath && getResponsiveImageData(coverPath, '(max-width: 700px) 92vw, (max-width: 1100px) 56vw, 600px');
+const directories = [
+  { title: '竞赛活动', examples: '大学生电子设计大赛 · 指尖风暴大赛', href: '/html/competition-activities.html', photo: '/image/competitions/electronic-design/photo-01.jpg' },
+  { title: '文娱活动', examples: '欢送师兄师姐晚会 · 北戴河团建', href: '/html/recreational-activities.html', photo: '/image/activities/team-building/photo-03.jpg' },
+];
+---
+<SubpageLayout
+  title="协会活动 - 无线电爱好者协会"
+  bodyClass="site-page activity-archive"
+  heroTitle="协会活动"
+  mainClass="activity-hub"
+>
+  <link slot="head" rel="stylesheet" href="/html/activities.css?v=75580dcd">
+
+  {featured && <article class="featured-event" aria-labelledby="featured-name">
+    {cover && <figure class="event-frame">
+      <img src={cover.src} srcset={cover.srcset} sizes={cover.sizes} width={cover.width} height={cover.height} fetchpriority="high" alt={featured.cover?.alt || `${featured.name}现场`}>
+    </figure>}
+    <div class="featured-copy">
+      <div class="event-date"><span class="latest-label">最新活动</span><time datetime={featured.isoDate}>{featured.date}</time></div>
+      <h2 id="featured-name">{featured.name}</h2>
+      <p>{featured.cover?.summary || featured.description}</p>
+      <a class="event-link" href={featured.href}>查看活动记录 <ArrowRight size={18} aria-hidden="true" /></a>
+    </div>
+  </article>}
+
+  <nav class="activity-directory" aria-label="活动分类">
+    <div class="directory-command" aria-hidden="true"><code><b>$</b> ls activities/</code></div>
+    {directories.map(({ title, examples, href, photo }) => {
+      const thumbnail = getResponsiveImageData(photo, '96px');
+      return (
+        <a class="directory-entry" href={href}>
+          <strong>{title}</strong>
+          <img src={thumbnail.src} srcset={thumbnail.srcset} sizes={thumbnail.sizes} width={thumbnail.width} height={thumbnail.height} alt="" loading="lazy">
+          <span class="directory-examples">{examples}</span>
+          <ChevronRight class="directory-arrow" size={18} aria-hidden="true" />
+        </a>
+      );
+    })}
+  </nav>
+</SubpageLayout>
