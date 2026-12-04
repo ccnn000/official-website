@@ -46,12 +46,18 @@ export const competitionTags = [
   '全国大学生光电设计竞赛',
 ];
 
-// 近三年竞赛成果统计
+// 竞赛成果统计
 export const honorStats = [
-  { value: '50+', label: '竞赛获奖' },
-  { value: '30+', label: '国家级奖项' },
-  { value: '25+', label: '省级奖项' },
-  { value: '8+', label: '项目与论文成果' },
+  { value: '270', label: '竞赛获奖' },
+  { value: '86', label: '国家级奖项' },
+  { value: '184', label: '省级奖项' },
+];
+
+// 科创成果统计
+export const innovationStats = [
+  { value: '565', label: '材料总数' },
+  { value: '19', label: '论文专利软著' },
+  { value: '6', label: '省国级大创' },
 ];
 
 // 近三年代表性获奖证书
